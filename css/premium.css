@@ -142,3 +142,15 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
  #grade .menu-card-image{width:100%!important;height:auto!important;aspect-ratio:4/3}
  #subir{display:none}
 }
+
+/* botões menores no celular */
+@media(max-width:600px){
+ .acoes{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+ .acoes .btn,.banner .btn{width:auto;min-height:42px!important;padding:0 18px!important;font-size:12px!important}
+ .btn,.menu-all-link,.under-link{width:auto!important;min-height:42px!important;padding:10px 20px!important;font-size:12px!important;align-self:center}
+ .filter-btn{min-height:38px!important;padding:0 14px!important;font-size:12px!important}
+ .pedir{width:auto;min-height:40px;padding:0 22px;font-size:13px;align-self:center}
+ .roleta button{width:auto;min-height:42px;padding:0 22px;margin:8px 4px 0;font-size:13px}
+ .menu-toggle{width:40px!important;height:40px!important;min-width:40px}
+ .header-order{min-height:38px!important;padding:0 12px!important;font-size:10px!important}
+}
