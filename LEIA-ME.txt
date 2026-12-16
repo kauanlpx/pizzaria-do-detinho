@@ -1,0 +1,50 @@
+PIZZARIA DO DETINHO — SITE
+
+COMO ABRIR
+1. Extraia a pasta.
+2. Abra index.html no navegador.
+3. A conexão com a internet é necessária para carregar as fontes, o mapa e a biblioteca Three.js usada na experiência 3D.
+4. Para desenvolvimento, recomenda-se executar a pasta em um servidor local (por exemplo, Live Server no VS Code).
+
+PERSONALIZAÇÃO DOS DADOS
+Edite js/dados.js para atualizar:
+- WhatsApp: informe o número com código do país e DDD, somente números (ex.: 5575999999999).
+- Instagram: informe o endereço completo do perfil.
+- Horário: informe os horários reais de funcionamento.
+- Sabores: edite nome, imagem, categoria, ingredientes e preços/tamanhos.
+
+IMPORTANTE
+Os preços não foram inventados. Enquanto permanecerem vazios em js/dados.js, o site mostrará "Preço a confirmar" e o cliente poderá enviar a seleção para confirmação.
+O WhatsApp não foi configurado porque o número oficial não foi fornecido. Enquanto estiver vazio, o site permite copiar o texto do pedido.
+A logo e as imagens existentes foram preservadas.
+
+
+ATUALIZAÇÃO — REDES SOCIAIS E CARDÁPIO
+- O carrinho e a seção de pedidos foram removidos.
+- O cardápio agora funciona como vitrine das pizzas, usando as fotografias reais que acompanham o projeto.
+- Para ativar os links de Instagram e WhatsApp, edite js/dados.js:
+  LOJA.whatsapp: informe DDI + DDD + número, somente números (ex.: 5571999999999).
+  LOJA.instagram: informe o endereço completo do perfil (ex.: https://www.instagram.com/seuperfil).
+- Não informe preços fictícios. Consulte a pizzaria para tamanhos e valores.
+
+
+ATUALIZAÇÃO VISUAL
+- O cardápio ganhou o link "Conhecer todos os sabores", que leva diretamente à grade completa.
+- As seis imagens ilustrativas anteriores foram substituídas por fotografias de pizzas em estilo gastronômico realista.
+- A foto do ambiente foi ampliada e ajustada para aparecer inteira, sem cortes.
+
+IDENTIDADE VISUAL — ATUALIZAÇÃO
+- Paleta unificada em espresso, cacau, cobre e dourado envelhecido.
+- Removidos os grandes fundos brancos/claros e os banners vermelhos que destoavam.
+- Seções de história, galeria, chamada e redes sociais agora seguem a mesma linguagem escura e acolhedora.
+
+NOVA PALETA — PRETO, VERMELHO E DOURADO
+- Alternância de seções em preto, vinho/vermelho e dourado para criar contraste visual.
+- Cardápio e galeria em preto; história e redes sociais em vermelho; chamada em dourado; carrinho em vinho.
+- Botões, ícones, bordas e destaques harmonizados em dourado.
+- Removidos os tons marrons como cor dominante.
+
+
+Atualização visual: identidade em preto, branco e dourado; seções com maior contraste; foto do salão ajustada para destacar a mesa e os clientes; tipografia e informações com maior legibilidade; animações de entrada e microinterações refinadas.
+
+BANNER E ANIMAÇÕES: css/premium.css e js/motion.js.
