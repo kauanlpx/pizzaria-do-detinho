@@ -2452,3 +2452,114 @@ footer {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Ajustes para celular
+   ========================================================================== */
+@media (max-width: 880px) {
+  html { scroll-padding-top: 76px; }
+  body::before { animation: none; }
+  #brasas { display: none; }
+  nav { max-height: calc(100dvh - 100px); overflow-y: auto; }
+  .palco3d [data-z] { transition: none; }
+  /* trava a rolagem do fundo com sacola, menu ou foto abertos */
+  html:has(.bag-drawer.open, nav.open, .lightbox:not([hidden])) { overflow: hidden; }
+}
+
+@media (max-width: 600px) {
+  header, header.scrolled { height: 64px; padding: 0 12px; gap: 8px; }
+  nav, header.scrolled nav { top: 68px; left: 12px; right: 12px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand img { width: 40px; height: 40px; }
+  .brand span { font-size: 16px; }
+  .header-actions { gap: 8px; }
+  .bag-btn, .menu-toggle { min-width: 44px; height: 44px; justify-content: center; }
+  .announcement { font-size: 11px; letter-spacing: 0.04em; }
+  .announcement-dot { display: none; }
+  .announcement-hours { border: 0; padding: 0; }
+
+  .banner { padding: 24px 16px 40px; gap: 16px; }
+  .banner h1 { font-size: clamp(40px, 12.5vw, 60px); margin-bottom: 14px; }
+  .selo { margin-bottom: 14px; }
+  .chamada { margin-bottom: 20px; }
+  .acoes { flex-direction: column; gap: 10px; }
+  .acoes > * { width: 100%; }
+  .hero-pillars { gap: 16px; margin-top: 24px; padding-top: 18px; }
+  .palco3d { max-width: min(340px, 100%); }
+
+  h2 { font-size: clamp(32px, 9.5vw, 44px); }
+  .story-section, .menu-section, .roleta-section, .showcase-section,
+  .gallery-section, .social-section, .location-section { padding: 56px 0; }
+
+  /* categorias em uma linha que desliza com o dedo */
+  .menu-tools { gap: 12px; margin-bottom: 20px; }
+  .search-box { width: 100%; }
+  .filtros {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 2px 16px 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filter-btn { flex-shrink: 0; min-height: 44px; }
+
+  .menu-grid { gap: 14px; }
+  .menu-card { padding: 14px; border-radius: 18px; }
+  .menu-card p { font-size: 14.5px; }
+  .menu-card-num, .menu-card-cat { font-size: 11px; }
+  .size-chip { flex-direction: column; gap: 0; min-height: 52px; font-size: 12px; }
+  .size-chip strong { font-size: 15px; }
+  .menu-card-actions { grid-template-columns: 1fr auto; }
+  .btn-add-bag, .btn-direct-wa { min-height: 48px; }
+
+  .mesa { width: min(400px, 84vw); }
+  .roda-fatia-conteudo { width: 72px; top: 6%; gap: 3px; }
+  .roda-fatia-conteudo img { width: 44px; height: 44px; }
+  .roda-fatia-conteudo span { font-size: 10px; max-width: 72px; padding: 1px 5px; }
+  .mesa-miolo { width: 72px; height: 72px; }
+  .roleta-controles { justify-content: center; }
+
+  .gallery-card { min-height: 260px; aspect-ratio: 4 / 5; }
+  .social-card { padding: 16px; }
+  .map-label { position: static; border-radius: 0; border-width: 1px 0 0; }
+  .footer-col a { padding: 8px 0; }
+
+  /* sacola ocupa a tela toda */
+  .bag-drawer { width: 100%; border: 0; }
+  .bag-drawer-head { padding: 14px 16px; }
+  .bag-drawer-body { padding: 12px 16px; overscroll-behavior: contain; }
+  .bag-drawer-foot { padding: 14px 16px calc(12px + env(safe-area-inset-bottom)); }
+
+  /* barra da sacola na largura toda, ao alcance do polegar */
+  .floating-bag {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    justify-content: center;
+    min-height: 54px;
+    font-size: 16px;
+  }
+  #aviso { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body:has(#sacolaFlutuante:not([hidden])) footer { padding-bottom: 100px; }
+}
+
+@media (max-width: 420px) {
+  .header-order { display: none; }
+}
+
+/* evita o zoom automático do iPhone e aumenta as áreas de toque */
+@media (pointer: coarse) {
+  .search-box input, .bag-options textarea { font-size: 16px; }
+  .icon-close, .bag-qty button { width: 44px; height: 44px; }
+  .clear-search { width: 36px; height: 36px; flex-shrink: 0; }
+  .mode-pill, .bag-clear, .btn-sm { min-height: 44px; }
+}
+
+/* no toque, o efeito de "passar o mouse" não fica preso */
+@media (hover: none) {
+  .menu-card:hover, .btn:hover, a.social-card:hover:not(.is-disabled) { transform: none; }
+  .menu-card:hover .menu-card-image img, .gallery-card:hover img { transform: none; }
+  .btn-add-bag:active, .btn-direct-wa:active, .size-chip:active { transform: scale(0.97); }
+}

@@ -260,6 +260,7 @@
     const area = $("cats");
     if (!area) return;
     const cats = ["Todas", ...new Set(sabores.map(s => s.cat))];
+    const posicao = area.scrollLeft;
     area.replaceChildren();
 
     cats.forEach(cat => {
@@ -285,6 +286,7 @@
       });
       area.append(botao);
     });
+    area.scrollLeft = posicao;
   }
 
   function renderizarCardapio() {
@@ -587,7 +589,12 @@
       if (resNome) resNome.textContent = `Deu ${sorteado.num ? `${sorteado.num}º ` : ""}${sorteado.nome}!`;
       if (resItens) resItens.textContent = sorteado.itens;
       if (quererBtn) quererBtn.dataset.pedir = sorteado.nome;
-      if (resCard) resCard.hidden = false;
+      if (resCard) {
+        resCard.hidden = false;
+        if (window.innerWidth <= 600) {
+          resCard.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "nearest" });
+        }
+      }
 
       const r = roda.getBoundingClientRect();
       chuva(r.left + r.width / 2, r.top + 24, 16);
