@@ -1,6 +1,6 @@
 # Pizzaria do Detinho
 
-Site oficial da Pizzaria do Detinho, pizzaria com forno a lenha em Monte Santo, Bahia.
+Site oficial da Pizzaria do Detinho, a primeira pizzaria construída em Monte Santo, Bahia.
 
 > O verdadeiro sabor da pizza.
 
@@ -13,53 +13,43 @@ Reginaldo, conhecido como Detinho, filho de Tereza e Pedro, começou a vida na r
 
 ## Funcionalidades
 
-- Banner com pizza animada e efeito de profundidade
-- Cardápio com busca e filtros por categoria
-- Roleta para sortear um sabor
-- Pedido pelo WhatsApp com mensagem pronta
-- História da casa, galeria de fotos e mapa
-- Layout adaptado para computador e celular
-- Animações reduzidas para quem ativa essa opção no sistema
+- Banner interativo com pizza em destaque, partículas de brasa e efeito de profundidade
+- Cardápio com busca em tempo real, contagem por categoria e suporte opcional a tamanhos/valores
+- Sacola lateral para montar pedidos com vários sabores, modalidade (entrega, retirada ou mesa) e observações, enviando tudo formatado para o WhatsApp
+- Pedido direto por sabor em um toque
+- Roleta interativa de sabores (ajustável dinamicamente à lista de `SABORES`)
+- Seção de história, ambiente do salão (`img/salao.webp`), galeria com ampliação (lightbox) e mapa
+- Layout responsivo para computador, tablet e celular, com suporte a `prefers-reduced-motion`
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puro. Não há instalação nem etapa de build. As fontes e o mapa são carregados da internet.
+HTML, CSS e JavaScript puro, sem etapa de build. As fontes e o mapa são carregados da internet.
 
 ## Como executar
 
 1. Baixe ou clone este repositório.
-2. Abra o arquivo `index.html` no navegador.
+2. Abra o arquivo `index.html` no navegador (ou sirva a pasta localmente com Live Server / servidor HTTP).
 
 ## Estrutura
 
 ```
-index.html        página principal
-css/style.css     estilos base
-css/premium.css   visual, cores e animações
-js/dados.js       contatos e sabores
-js/script.js      cardápio, menu e links
-js/motion.js      animações e pedidos
-js/divertido.js   roleta e interações
-img/              logo e fotos
+index.html        página e seções principais
+css/style.css     identidade visual Dark Forno a Lenha, layout e responsividade
+js/dados.js       contatos, horário e sabores
+js/script.js      cardápio, sacola, roleta, galeria, navegação e animações
+img/              logo, pizzas, ingredientes e fotos da casa
 ```
 
 ## Como atualizar
 
-Os contatos e os sabores ficam em `js/dados.js`:
+Os dados da loja e os sabores ficam centralizados em `js/dados.js`:
 
-- `whatsapp`: código do país, DDD e número, somente dígitos
+- `whatsapp`: código do país, DDD e número, somente dígitos (ex.: `"5575991877126"`)
 - `instagram`: link completo do perfil
-- `SABORES`: nome, imagem, categoria e ingredientes
+- `horario`: texto livre com os horários de atendimento (ex.: `"Terça a domingo, 18h às 23h"`)
+- `SABORES`: `nome`, `img`, `cat` (categoria), `itens` e `tamanhos` (ex.: `{"Média": 40, "Grande": 55}` ou `{}` para consulta pelo WhatsApp)
 
-Para adicionar um sabor, coloque a foto em `img/` no formato `.webp` e inclua o item na lista. A roleta se ajusta a partir das mesmas informações, mas foi desenhada para seis sabores.
-
-## Pendências antes da publicação
-
-- [ ] Confirmar o número do WhatsApp e o DDD
-- [ ] Revisar sabores e ingredientes com a pizzaria
-- [ ] Informar tamanhos, preços e horário de funcionamento
-- [ ] Obter autorização das pessoas que aparecem nas fotos (dos responsáveis, no caso de crianças)
-- [ ] Confirmar a licença das imagens de pizza ou substituir por fotos da casa
+Para adicionar um sabor, coloque a foto em `img/` no formato `.webp` e inclua o item em `SABORES`. A roleta e os filtros de categoria se ajustam automaticamente.
 
 ## Direitos
 

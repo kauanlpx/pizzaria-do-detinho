@@ -3,90 +3,585 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17120f">
+  <meta name="theme-color" content="#0d0a09">
   <title>Pizzaria do Detinho | O verdadeiro sabor da pizza</title>
   <link rel="icon" type="image/jpeg" href="img/logo.jpg">
-  <meta name="description" content="Conheça a Pizzaria do Detinho, a primeira pizzaria de Monte Santo. Tradição, sabor e momentos especiais.">
-  <meta property="og:title" content="Pizzaria do Detinho">
-  <meta property="og:description" content="O verdadeiro sabor da pizza. Uma experiência irresistível em cada fatia.">
+  <meta name="description" content="Conheça a Pizzaria do Detinho, a primeira pizzaria de Monte Santo, Bahia. Forno a lenha, tradição, sabor e momentos especiais ao redor da mesa.">
+  <meta property="og:title" content="Pizzaria do Detinho | O verdadeiro sabor da pizza">
+  <meta property="og:description" content="A primeira pizzaria construída em Monte Santo, Bahia. Forno a lenha, tradição e momentos especiais.">
   <meta property="og:type" content="restaurant">
   <meta property="og:image" content="img/destaque.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,600..900;1,600..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/premium.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pizzaria do Detinho","servesCuisine":"Pizza","sameAs":"https://www.instagram.com/pizzdodetinho","hasMap":"https://maps.app.goo.gl/SegHuN6iSks8NaBL7","address":{"@type":"PostalAddress","addressLocality":"Monte Santo","addressRegion":"BA","addressCountry":"BR"}}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Pizzaria do Detinho",
+    "servesCuisine": "Pizza",
+    "sameAs": "https://www.instagram.com/pizzdodetinho",
+    "hasMap": "https://maps.app.goo.gl/SegHuN6iSks8NaBL7",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Monte Santo",
+      "addressRegion": "BA",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
 </head>
 <body>
-  <div class="announcement"><span class="announcement-dot"></span> O verdadeiro sabor da pizza <span class="announcement-sep">•</span> Monte Santo — Bahia</div>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div id="progresso" aria-hidden="true"></div>
+
+  <div class="announcement" id="announcement">
+    <span class="announcement-dot" aria-hidden="true"></span>
+    <span>Forno a lenha · Primeira pizzaria de Monte Santo, Bahia</span>
+    <span class="announcement-hours" id="topHours" hidden></span>
+  </div>
+
   <header id="topo">
-    <a class="brand" href="#inicio" aria-label="Pizzaria do Detinho - início"><img src="img/logo.jpg" alt="Logo Pizzaria do Detinho"><span>Pizzaria <b>do Detinho</b><small>TRADIÇÃO EM CADA FATIA</small></span></a>
-    <button id="menu" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
-    <nav id="nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#sobre">Nossa história</a><a href="#cardapio">Cardápio</a><a href="#experiencia">Ambiente</a><a href="#local">Localização</a><a href="#redes">Redes e WhatsApp</a></nav>
-    <a class="header-order" href="#redes" data-pedir="">Pedir agora <span>↗</span></a>
+    <a class="brand" href="#inicio" aria-label="Pizzaria do Detinho - início">
+      <img src="img/logo.jpg" alt="Logo Pizzaria do Detinho" width="48" height="48">
+      <span>Pizzaria <b>do Detinho</b><small>TRADIÇÃO EM CADA FATIA</small></span>
+    </a>
+
+    <nav id="nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">História</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#roleta">Roleta</a>
+      <a href="#experiencia">Ambiente</a>
+      <a href="#local">Localização</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="abrirSacola" class="bag-btn" aria-label="Abrir sacola de pedido" aria-controls="sacolaDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="bag-btn-label">Sacola</span>
+        <span class="bag-count" id="sacolaBadge">0</span>
+      </button>
+
+      <button type="button" class="header-order" data-pedir="">
+        <span>Pedir agora</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"/>
+          <polyline points="7 7 17 7 17 17"/>
+        </svg>
+      </button>
+
+      <button id="menu" type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <i></i><i></i>
+      </button>
+    </div>
   </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
 
-  <main>
+  <main id="conteudo">
     <section class="banner" id="inicio">
-<div class="fundo" aria-hidden="true">DETINHO</div>
-<div class="banner-texto"><p class="selo">Forno a lenha · Monte Santo, Bahia</p>
-<h1><span>O verdadeiro</span><span>sabor da</span><span><em>pizza.</em></span></h1>
-<p class="chamada">Junte quem você gosta e venha para a mesa da primeira pizzaria de Monte Santo.</p>
-<div class="acoes"><a class="btn btn-gold" href="#cardapio">Ver o cardápio</a><button type="button" class="btn btn-outline" data-pedir="">Fazer um pedido</button></div></div>
-<div class="palco3d" id="palco3d"><div class="brilho"></div><div class="disco" data-z="12"><img src="img/destaque.png" alt="Pizza com tomate, brócolis e azeitona" fetchpriority="high"></div>
-<i class="vapor v1"></i><i class="vapor v2"></i><i class="vapor v3"></i><img class="ing i1" data-z="60" src="img/tomate.png" alt=""><img class="ing i2" data-z="40" src="img/brocolis.png" alt=""><img class="ing i3" data-z="80" src="img/azeitona.png" alt=""><img class="ing i4" data-z="25" src="img/tomate.png" alt=""><img class="ing i5" data-z="35" src="img/azeitona.png" alt=""><img class="ing i6" data-z="70" src="img/brocolis.png" alt=""></div>
-<a class="descer" href="#sobre" aria-label="Rolar para nossa história">↓</a></section>
-<div class="faixa" aria-hidden="true"><div><span>Forno a lenha • Feita para compartilhar • Monte Santo •</span><span>Forno a lenha • Feita para compartilhar • Monte Santo •</span><span>Forno a lenha • Feita para compartilhar • Monte Santo •</span><span>Forno a lenha • Feita para compartilhar • Monte Santo •</span></div></div>
+      <div class="fundo" aria-hidden="true">DETINHO</div>
 
-    <section class="intro section-light" id="sobre">
-      <div class="section-kicker reveal">NOSSA ESSÊNCIA</div>
-      <div class="intro-grid">
-        <div class="intro-heading reveal"><h2>Uma história feita<br>de <em>coragem e sabor.</em></h2><div class="gold-rule"></div></div>
-        <div class="intro-copy reveal"><p>Reginaldo hoje conhecido como Detinho, filho de Tereza e Pedro, é um homem humilde que começou a vida na roça. Depois foi para a cidade e trabalhou como pedreiro.</p><p>Seu primeiro comércio foi um barzinho. Hoje ele é o dono da primeira pizzaria construída em Monte Santo. Uma trajetória de trabalho que continua reunindo pessoas ao redor da mesa.</p><a class="under-link" href="#experiencia">Conheça a experiência <span>↗</span></a></div>
+      <div class="banner-texto">
+        <p class="selo">
+          <span class="selo-dot" aria-hidden="true"></span>
+          Forno a lenha · Monte Santo, Bahia
+        </p>
+        <h1>
+          <span>O verdadeiro</span>
+          <span>sabor da</span>
+          <span><em>pizza.</em></span>
+        </h1>
+        <p class="chamada">
+          Junte quem você gosta e venha para a mesa da primeira pizzaria construída em Monte Santo.
+        </p>
+        <div class="acoes">
+          <a class="btn btn-gold" href="#cardapio">
+            <span>Explorar cardápio</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <button type="button" class="btn btn-outline" id="heroMontarPedido">
+            <span>Montar pedido</span>
+          </button>
+        </div>
+
+        <ul class="hero-pillars" aria-label="Destaques da pizzaria">
+          <li><strong>1ª</strong><span>de Monte Santo</span></li>
+          <li><strong>Lenha</strong><span>forno artesanal</span></li>
+          <li><strong>Mesa</strong><span>ambiente familiar</span></li>
+        </ul>
       </div>
-      <div class="intro-stamp"><img src="img/logo.jpg" alt="Pizzaria do Detinho"></div>
+
+      <div class="palco3d" id="palco3d">
+        <div class="brilho" aria-hidden="true"></div>
+        <div class="palco-anel" aria-hidden="true"></div>
+        <button type="button" class="disco" data-z="12" aria-label="Girar pizza em destaque">
+          <img src="img/destaque.png" alt="Pizza artesanal com tomate, brócolis e azeitona" fetchpriority="high">
+        </button>
+        <i class="vapor v1" aria-hidden="true"></i>
+        <i class="vapor v2" aria-hidden="true"></i>
+        <i class="vapor v3" aria-hidden="true"></i>
+        <img class="ing i1" data-z="56" src="img/tomate.png" alt="" aria-hidden="true">
+        <img class="ing i2" data-z="38" src="img/brocolis.png" alt="" aria-hidden="true">
+        <img class="ing i3" data-z="72" src="img/azeitona.png" alt="" aria-hidden="true">
+        <img class="ing i4" data-z="24" src="img/tomate.png" alt="" aria-hidden="true">
+        <img class="ing i5" data-z="34" src="img/azeitona.png" alt="" aria-hidden="true">
+        <img class="ing i6" data-z="64" src="img/brocolis.png" alt="" aria-hidden="true">
+        <span class="palco-dica" aria-hidden="true">Toque na pizza</span>
+      </div>
+
+      <a class="descer" href="#sobre" aria-label="Rolar para nossa história">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </a>
+    </section>
+
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa-track">
+        <span>Forno a lenha • Feita para compartilhar • Monte Santo, Bahia • Tradição em cada fatia •</span>
+        <span>Forno a lenha • Feita para compartilhar • Monte Santo, Bahia • Tradição em cada fatia •</span>
+        <span>Forno a lenha • Feita para compartilhar • Monte Santo, Bahia • Tradição em cada fatia •</span>
+        <span>Forno a lenha • Feita para compartilhar • Monte Santo, Bahia • Tradição em cada fatia •</span>
+      </div>
+    </div>
+
+    <section class="story-section" id="sobre">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-lead reveal">
+            <span class="section-kicker">NOSSA ESSÊNCIA</span>
+            <h2>Uma história feita<br>de <em>coragem e sabor.</em></h2>
+            <div class="gold-rule" aria-hidden="true"></div>
+
+            <div class="story-seal">
+              <img src="img/logo.jpg" alt="Selo Pizzaria do Detinho" loading="lazy">
+              <div>
+                <strong>Reginaldo "Detinho"</strong>
+                <span>Filho de Tereza e Pedro · Monte Santo, BA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-copy reveal">
+            <p>Reginaldo, hoje conhecido como Detinho, filho de Tereza e Pedro, é um homem humilde que começou a vida na roça. Depois foi para a cidade e trabalhou como pedreiro.</p>
+            <p>Seu primeiro comércio foi um barzinho. Hoje ele é o dono da primeira pizzaria construída em Monte Santo — uma trajetória de trabalho que continua reunindo pessoas ao redor da mesa.</p>
+
+            <div class="story-milestones">
+              <article>
+                <span>01 · ORIGEM</span>
+                <h3>Da roça à cidade</h3>
+                <p>Raízes simples e muito trabalho desde os tempos de pedreiro.</p>
+              </article>
+              <article>
+                <span>02 · COMEÇO</span>
+                <h3>O primeiro barzinho</h3>
+                <p>O primeiro passo no comércio e no cuidado com cada cliente.</p>
+              </article>
+              <article>
+                <span>03 · MARCO</span>
+                <h3>Primeira de Monte Santo</h3>
+                <p>Pizzaria pioneira na cidade, com forno a lenha e mesa farta.</p>
+              </article>
+            </div>
+
+            <a class="under-link" href="#experiencia">
+              <span>Conheça o ambiente</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="menu-section" id="cardapio">
-      <div class="section-kicker reveal">ESCOLHA SEU SABOR</div>
-      <div class="section-heading reveal"><div><h2>O cardápio <em>da casa.</em></h2><p>Conheça algumas das pizzas da Pizzaria do Detinho.</p></div><span class="heading-aside">SABOR EM CADA DETALHE </span></div>
-      <div class="menu-tools reveal"><label class="search-box"><span>⌕</span><input id="busca" type="search" placeholder="Buscar pizza ou ingrediente..." aria-label="Buscar sabor ou ingrediente"></label><div class="filtros" id="cats" aria-label="Filtrar categorias"></div></div>
-      <div id="grade" class="menu-grid" aria-live="polite"></div>
-      <a class="menu-all-link" href="#grade">Conhecer todos os sabores <span>↗</span></a>
-      <p class="menu-disclaimer">Confira nossas opções e entre em contato para consultar tamanhos, valores e disponibilidade.</p>
-    </section>
-
-    
-
-    <section class="gallery-section">
-      <div class="gallery-heading"><div><div class="section-kicker">MOMENTOS ESPECIAIS</div><h2>Feita para <em>celebrar.</em></h2></div><p>Compartilhe bons momentos<br>com quem importa.</p></div>
-      <div class="gallery-grid"><figure class="gallery-large"><img src="img/familia.webp" alt="Família reunida à mesa" loading="lazy"><figcaption>Momentos em família</figcaption></figure><figure><img src="img/brinde.webp" alt="Clientes brindando" loading="lazy"><figcaption>Boas companhias</figcaption></figure><figure><img src="img/casamento.webp" alt="Celebração especial" loading="lazy"><figcaption>Grandes celebrações</figcaption></figure></div>
-    </section>
-
-    
-
-
-    <section class="social-section" id="redes">
-      <div class="social-inner">
-        <div class="section-kicker">FIQUE PERTO DA GENTE</div>
-        <h2>Vamos continuar essa<br><em>conversa?</em></h2>
-        <p>Acompanhe as novidades, veja nossos momentos e fale diretamente com a Pizzaria do Detinho.</p>
-        <div class="social-cards" id="socialCards">
-          <a class="social-card social-instagram" id="instagramLink" href="#" target="_blank" rel="noopener" aria-label="Instagram da Pizzaria do Detinho">
-            <span class="social-icon">◎</span><span><b>Instagram</b><small>Acompanhe nossas novidades</small></span><strong>↗</strong>
-          </a>
-          <a class="social-card social-whatsapp" id="whatsappLink" href="#" target="_blank" rel="noopener" aria-label="WhatsApp da Pizzaria do Detinho">
-            <span class="social-icon">◔</span><span><b>WhatsApp</b><small>Fale diretamente com a pizzaria</small></span><strong>↗</strong>
-          </a>
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-kicker">ESCOLHA SEU SABOR</span>
+            <h2>O cardápio <em>da casa.</em></h2>
+            <p>Pizzas assadas no forno a lenha. Escolha seus sabores favoritos para pedir direto ou montar sua sacola.</p>
+          </div>
+          <div class="heading-meta">
+            <span class="heading-aside">SABOR EM CADA DETALHE</span>
+            <span class="menu-counter" id="menuCount"></span>
+          </div>
         </div>
-        <p class="social-note" id="socialNote">Os links oficiais das redes sociais serão disponibilizados aqui em breve.</p>
+
+        <div class="menu-tools reveal">
+          <label class="search-box" for="busca">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="busca" type="search" placeholder="Buscar pizza ou ingrediente..." aria-label="Buscar sabor ou ingrediente">
+            <button type="button" id="limparBusca" class="clear-search" aria-label="Limpar busca" hidden>✕</button>
+          </label>
+          <div class="filtros" id="cats" role="group" aria-label="Filtrar categorias"></div>
+        </div>
+
+        <div id="grade" class="menu-grid" aria-live="polite"></div>
+
+        <div class="menu-footer reveal">
+          <div class="menu-footer-actions">
+            <button type="button" class="btn btn-outline menu-all-link" id="verTodosSabores">
+              <span>Ver todos os sabores</span>
+            </button>
+          </div>
+          <div class="menu-notes">
+            <span class="drink-pill" id="bebidasNota">🍹 Temos refrigerante e cerveja</span>
+            <p class="menu-disclaimer">Escolha o tamanho (P, M ou G) em cada pizza. Para meio a meio ou bebidas, informe nas observações da sacola.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="location-section" id="local"><div class="location-copy"><div class="section-kicker">VENHA NOS ENCONTRAR</div><h2>O sabor está<br>mais <em>perto do que você pensa.</em></h2><p>Estamos em Monte Santo, Bahia. Será um prazer receber você.</p><a class="btn btn-gold" target="_blank" rel="noopener" href="https://maps.app.goo.gl/SegHuN6iSks8NaBL7">Como chegar <span>↗</span></a></div><div class="map-wrap"><iframe loading="lazy" title="Localização da Pizzaria do Detinho em Monte Santo, Bahia" src="https://www.google.com/maps?q=-10.436196,-39.3255951&z=17&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-label"><span>⌖</span><div><b>Pizzaria do Detinho</b><small>Monte Santo · Bahia · Brasil</small></div></div></div></section>
+    <section class="roleta-section" id="roleta">
+      <div class="container">
+        <div class="roleta-grid">
+          <div class="mesa-wrap reveal">
+            <div class="mesa">
+              <div class="mesa-ponteiro" aria-hidden="true"></div>
+              <div id="roda" role="application" aria-label="Roleta interativa de sabores"></div>
+              <button type="button" class="mesa-miolo" id="girarMiolo" aria-label="Girar a roleta">
+                <span>DETINHO</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="roleta-info reveal">
+            <span class="section-kicker">RODA DA SORTE</span>
+            <h2>Não sabe qual <em>pedir hoje?</em></h2>
+            <p>Arraste a roleta com força ou toque no botão abaixo. Deixe o forno escolher o sabor da sua próxima fatia.</p>
+
+            <div class="roleta-controles">
+              <button type="button" class="btn btn-gold" id="girar">
+                <span>Girar a roleta</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="sortearRoda">
+                <span>Trocar sabores</span>
+              </button>
+            </div>
+
+            <div class="roleta-resultado" id="roletaResultado" aria-live="polite" hidden>
+              <img id="roletaImg" src="img/calabresa.webp" alt="">
+              <div class="roleta-resultado-texto">
+                <span class="roleta-tag">Sabor sorteado</span>
+                <strong id="roletaNome"></strong>
+                <p id="roletaItens"></p>
+                <div class="roleta-resultado-acoes">
+                  <button type="button" class="btn btn-gold btn-sm" id="roletaAddSacola">+ Adicionar à sacola</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="querer" data-pedir="">Pedir direto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="experiencia">
+      <div class="container">
+        <div class="showcase-grid">
+          <figure class="showcase-photo reveal">
+            <img src="img/salao.webp" alt="Salão da Pizzaria do Detinho com clientes à mesa" loading="lazy">
+            <figcaption class="photo-tag">Nosso salão · Monte Santo, Bahia</figcaption>
+          </figure>
+
+          <div class="showcase-copy reveal">
+            <span class="section-kicker">AMBIENTE E TRADIÇÃO</span>
+            <h2>Mesa farta, calor humano e <em>forno aceso.</em></h2>
+            <p>Mais do que servir pizza, nossa casa foi construída para ser ponto de encontro. Um lugar acolhedor para reunir a família, brindar com amigos e celebrar as conquistas do dia a dia.</p>
+
+            <ul class="showcase-list">
+              <li>
+                <span class="showcase-bullet" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Forno a lenha de verdade</strong>
+                  <small>Massa assada na brasa com borda dourada e aroma marcante.</small>
+                </div>
+              </li>
+              <li>
+                <span class="showcase-bullet" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Clima acolhedor e familiar</strong>
+                  <small>Espaço pensado para receber você e quem importa com conforto.</small>
+                </div>
+              </li>
+              <li>
+                <span class="showcase-bullet" aria-hidden="true">✦</span>
+                <div>
+                  <strong>Atendimento direto da casa</strong>
+                  <small>Do salão para a sua mesa ou direto para o seu WhatsApp.</small>
+                </div>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-gold" data-pedir="">
+              <span>Falar com a pizzaria</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="galeria">
+      <div class="container">
+        <div class="gallery-heading reveal">
+          <div>
+            <span class="section-kicker">MOMENTOS ESPECIAIS</span>
+            <h2>Feita para <em>celebrar.</em></h2>
+          </div>
+          <p>Compartilhe bons momentos com quem importa ao redor da mesa.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-large reveal" data-lightbox="img/familia.webp" data-caption="Momentos em família na Pizzaria do Detinho" tabindex="0" role="button" aria-label="Ampliar foto: Momentos em família">
+            <img src="img/familia.webp" alt="Família reunida à mesa" loading="lazy">
+            <figcaption>
+              <span>01</span>
+              <strong>Momentos em família</strong>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card reveal" data-lightbox="img/brinde.webp" data-caption="Boas companhias e brindes à mesa" tabindex="0" role="button" aria-label="Ampliar foto: Boas companhias">
+            <img src="img/brinde.webp" alt="Clientes brindando" loading="lazy">
+            <figcaption>
+              <span>02</span>
+              <strong>Boas companhias</strong>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card reveal" data-lightbox="img/casamento.webp" data-caption="Grandes celebrações especiais" tabindex="0" role="button" aria-label="Ampliar foto: Grandes celebrações">
+            <img src="img/casamento.webp" alt="Celebração especial" loading="lazy">
+            <figcaption>
+              <span>03</span>
+              <strong>Grandes celebrações</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-section" id="redes">
+      <div class="container">
+        <div class="social-inner reveal">
+          <span class="section-kicker">FIQUE PERTO DA GENTE</span>
+          <h2>Vamos continuar essa<br><em>conversa?</em></h2>
+          <p>Acompanhe as novidades do forno, veja nossos momentos e fale diretamente com a Pizzaria do Detinho.</p>
+
+          <div class="social-cards" id="socialCards">
+            <a class="social-card" id="instagramLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Pizzaria do Detinho">
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <b>Instagram</b>
+                <small>@pizzdodetinho · Acompanhe as novidades</small>
+              </span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+
+            <a class="social-card" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Pizzaria do Detinho">
+              <span class="social-icon social-icon-wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <b>Disk Entrega &amp; WhatsApp</b>
+                <small id="telefonesTexto">(75) 9197-7126 · 9123-1852 · 9958-8133</small>
+              </span>
+              <strong aria-hidden="true">↗</strong>
+            </a>
+
+            <div class="social-card social-card-info" id="horarioCard">
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </span>
+              <span class="social-meta">
+                <b>Horário de atendimento</b>
+                <small id="horarioTexto">Consulte o funcionamento pelo WhatsApp</small>
+              </span>
+            </div>
+          </div>
+
+          <p class="social-note" id="socialNote">Canais oficiais da Pizzaria do Detinho em Monte Santo, Bahia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="local">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-copy reveal">
+            <span class="section-kicker">VENHA NOS ENCONTRAR</span>
+            <h2>O sabor está mais<br><em>perto do que você pensa.</em></h2>
+            <p id="enderecoTexto">Rua Afonso Tolentino, 249 · Monte Santo, Bahia. Aberto todos os dias das 18h às 23h.</p>
+            <div class="location-actions">
+              <a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/SegHuN6iSks8NaBL7">
+                <span>Como chegar</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-wrap reveal">
+            <iframe loading="lazy" title="Localização da Pizzaria do Detinho em Monte Santo, Bahia" src="https://www.google.com/maps?q=-10.436196,-39.3255951&z=17&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-label">
+              <span class="map-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <b>Pizzaria do Detinho</b>
+                <small>Rua Afonso Tolentino, 249 · Monte Santo - BA</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="contato"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo Pizzaria do Detinho"><span>Pizzaria <b>do Detinho</b><small>TRADIÇÃO EM CADA FATIA</small></span></a><p>O verdadeiro sabor da pizza.</p></div><div class="footer-col"><span>EXPLORE</span><a href="#inicio">Início</a><a href="#sobre">Nossa história</a><a href="#cardapio">Cardápio</a><a href="#local">Localização</a><a href="#redes">Redes e WhatsApp</a></div><div class="footer-col"><span>ENCONTRE-NOS</span><p>Monte Santo<br>Bahia, Brasil</p><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/SegHuN6iSks8NaBL7">Ver localização ↗</a><a href="#redes">Instagram e WhatsApp ↗</a></div><div class="footer-mark">PIZZA<br><em>é afeto.</em></div></div><div class="footer-bottom"><span>© 2026 Pizzaria do Detinho. Todos os direitos reservados.</span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer><script src="js/dados.js"></script><script src="js/script.js"></script>
-<div id="aviso" role="status"></div><script src="js/motion.js"></script><script src="js/divertido.js"></script>
-</body></html>
+  <footer id="contato">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio">
+            <img src="img/logo.jpg" alt="Logo Pizzaria do Detinho" width="48" height="48">
+            <span>Pizzaria <b>do Detinho</b><small>TRADIÇÃO EM CADA FATIA</small></span>
+          </a>
+          <p>A primeira pizzaria construída em Monte Santo. Forno a lenha, trabalho de verdade e momentos que ficam na memória.</p>
+        </div>
+
+        <div class="footer-col">
+          <span>EXPLORE</span>
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Nossa história</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#roleta">Roleta de sabores</a>
+          <a href="#experiencia">Ambiente</a>
+        </div>
+
+        <div class="footer-col">
+          <span>ENCONTRE-NOS</span>
+          <p>Rua Afonso Tolentino, 249<br>Monte Santo, Bahia — Brasil</p>
+          <p>Todos os dias · 18h às 23h</p>
+          <a target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/SegHuN6iSks8NaBL7">Ver no Google Maps ↗</a>
+          <a href="#redes">Redes e Disk Entrega ↗</a>
+        </div>
+
+        <div class="footer-mark" aria-hidden="true">
+          PIZZA<br><em>é afeto.</em>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Pizzaria do Detinho. Todos os direitos reservados.</span>
+        <a href="#inicio">VOLTAR AO TOPO ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sacola lateral de pedido -->
+  <div class="drawer-backdrop" id="sacolaBackdrop" hidden></div>
+  <aside class="bag-drawer" id="sacolaDrawer" aria-hidden="true" aria-labelledby="sacolaTitulo" role="dialog" aria-modal="true">
+    <div class="bag-drawer-head">
+      <div>
+        <span class="section-kicker">MONTE SEU PEDIDO</span>
+        <h2 id="sacolaTitulo">Sua sacola</h2>
+      </div>
+      <button type="button" id="fecharSacola" class="icon-close" aria-label="Fechar sacola">✕</button>
+    </div>
+
+    <div class="bag-drawer-body">
+      <div id="sacolaLista" class="bag-items"></div>
+
+      <div class="bag-options" id="sacolaOpcoes" hidden>
+        <div class="bag-mode-group">
+          <span class="bag-label">Como deseja receber?</span>
+          <div class="bag-modes" role="radiogroup" aria-label="Modalidade do pedido">
+            <button type="button" class="mode-pill active" data-mode="Entrega">Entrega</button>
+            <button type="button" class="mode-pill" data-mode="Retirada">Retirada</button>
+            <button type="button" class="mode-pill" data-mode="Mesa">No salão</button>
+          </div>
+        </div>
+
+        <label class="bag-label" for="sacolaObs">Observações (tamanho, meio a meio, endereço...)</label>
+        <textarea id="sacolaObs" rows="3" placeholder="Ex.: Tamanho Grande, metade Calabresa / metade Frango, sem cebola..."></textarea>
+      </div>
+    </div>
+
+    <div class="bag-drawer-foot" id="sacolaRodape" hidden>
+      <div class="bag-summary">
+        <span>Total estimado</span>
+        <strong id="sacolaTotal">Valores a confirmar no WhatsApp</strong>
+      </div>
+      <button type="button" class="btn btn-gold bag-submit" id="finalizarWhatsApp">
+        <span>Enviar pedido no WhatsApp</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+      <button type="button" class="bag-clear" id="limparSacola">Esvaziar sacola</button>
+    </div>
+  </aside>
+
+  <!-- Botão flutuante da sacola e voltar ao topo -->
+  <button type="button" id="sacolaFlutuante" class="floating-bag" hidden aria-label="Abrir sacola de pedido">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 0 1-8 0"/>
+    </svg>
+    <span id="sacolaFlutTexto">Ver sacola</span>
+  </button>
+
+  <button type="button" id="subir" aria-label="Voltar ao topo">
+    <img src="img/destaque.png" alt="">
+  </button>
+
+  <!-- Lightbox da galeria -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto">
+    <button type="button" class="lightbox-close" id="lightboxFechar" aria-label="Fechar foto">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
