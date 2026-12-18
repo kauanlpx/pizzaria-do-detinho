@@ -74,3 +74,14 @@ const SABORES = [
   { num: 62, nome: "Amalfitana", img: "portuguesa", cat: "Atum & Camarão", itens: "Atum sólido, catupiry, champignon e cebola", tamanhos: { P: 30, M: 40, G: 55 } },
   { num: 63, nome: "À Moda do Bahiano", img: "calabresa", cat: "Especiais", itens: "Carne seca com banana-da-terra, molho de tomate, creme de leite e mussarela", tamanhos: { P: 30, M: 40, G: 55 } }
 ];
+
+// Refrigerantes. Cada um tem os tamanhos e preços; apague um tamanho se não vender.
+// "foto" é o arquivo dentro de img/bebidas/ (sem foto, aparece um ícone no lugar).
+const BEBIDAS = [
+  { nome: "Coca-Cola", foto: "coca-cola.webp", tamanhos: { "2 Litros": 15, "1 Litro": 10, "Lata": 6 } },
+  { nome: "Coca-Cola Zero", foto: "coca-cola-zero.webp", tamanhos: { "2 Litros": 15, "1 Litro": 10, "Lata": 6 } },
+  { nome: "Guaraná", foto: "guarana.webp", tamanhos: { "2 Litros": 15, "1 Litro": 10, "Lata": 6 } },
+  { nome: "Guaraná Zero", foto: "guarana-zero.webp", tamanhos: { "2 Litros": 15, "1 Litro": 10, "Lata": 6 } },
+  { nome: "Fanta Laranja", foto: "fanta-laranja.webp", tamanhos: { "2 Litros": 15, "1 Litro": 10, "Lata": 6 } },
+  { nome: "Soda", foto: "soda.webp", tamanhos: { "2 Litros": 15, "1 Litro": 10, "Lata": 6 } }
+];

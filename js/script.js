@@ -5,6 +5,7 @@
   const texto = valor => String(valor ?? "");
   const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sabores = typeof SABORES !== "undefined" && Array.isArray(SABORES) ? SABORES : [];
+  const bebidas = typeof BEBIDAS !== "undefined" && Array.isArray(BEBIDAS) ? BEBIDAS : [];
   const loja = typeof LOJA !== "undefined" && LOJA ? LOJA : {};
 
   let categoria = "Todas";
@@ -101,6 +102,8 @@
         chave,
         nome: sabor.nome,
         img: sabor.img,
+        tipo: sabor.tipo || "",
+        foto: sabor.foto || "",
         tamanho: tamanho || "",
         preco: Number(preco) || 0,
         qtd: 1
@@ -131,7 +134,7 @@
     if (btnHeader) btnHeader.classList.toggle("has-items", totalItens > 0);
     if (btnFlut && flutTexto) {
       btnFlut.hidden = totalItens === 0;
-      flutTexto.textContent = totalItens === 1 ? "Sacola · 1 pizza" : `Sacola · ${totalItens} pizzas`;
+      flutTexto.textContent = totalItens === 1 ? "Sacola · 1 item" : `Sacola · ${totalItens} itens`;
     }
 
     const lista = $("sacolaLista");
@@ -166,10 +169,16 @@
       const linha = document.createElement("div");
       linha.className = "bag-item";
 
-      const img = document.createElement("img");
-      img.src = `img/${item.img}.webp`;
-      img.alt = `Pizza ${item.nome}`;
-      img.onerror = () => { img.src = "img/destaque.png"; };
+      const img = item.tipo === "bebida" && !item.foto ? el("span", "bag-thumb", "🥤") : document.createElement("img");
+      if (item.tipo === "bebida" && item.foto) {
+        img.src = `img/bebidas/${item.foto}`;
+        img.alt = item.nome;
+        img.onerror = () => img.replaceWith(el("span", "bag-thumb", "🥤"));
+      } else if (img.tagName === "IMG") {
+        img.src = `img/${item.img}.webp`;
+        img.alt = `Pizza ${item.nome}`;
+        img.onerror = () => { img.src = "img/destaque.png"; };
+      }
 
       const info = document.createElement("div");
       info.className = "bag-item-info";
@@ -983,6 +992,235 @@
     })();
   }
 
+
+  /* ========================================================================
+     Bebidas e pizza com mais de um sabor
+     ======================================================================== */
+  function el(tag, cls, txt) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  function montarBebidas() {
+    if (!bebidas.length || $("bebidas")) return;
+    const bloco = el("section", "drinks-block");
+    bloco.id = "bebidas";
+    bloco.append(el("h3", "drinks-title", "Bebidas"));
+    const grade = el("div", "drinks-grid");
+    bebidas.forEach(b => {
+      const card = el("div", "drink-card");
+
+      const topo = el("div", "drink-top");
+      const foto = el("div", "drink-photo");
+      const icone = () => foto.replaceChildren(el("span", "drink-emoji", "🥤"));
+      if (b.foto) {
+        const img = new Image();
+        img.src = `img/bebidas/${b.foto}`;
+        img.alt = b.nome;
+        img.loading = "lazy";
+        img.onerror = icone;
+        foto.append(img);
+      } else {
+        icone();
+      }
+      topo.append(foto, el("strong", "drink-name", b.nome));
+
+      const tams = obterTamanhos(b);
+      let tamSel = tams.length ? tams[0][0] : "";
+      let precoSel = tams.length ? Number(tams[0][1]) : 0;
+      const chips = el("div", "drink-sizes");
+      tams.forEach(([nomeTam, valor], i) => {
+        const chip = el("button", "size-chip" + (i === 0 ? " active" : ""));
+        chip.type = "button";
+        chip.append(el("span", "", nomeTam), el("strong", "", formatarMoedaCurta(valor)));
+        chip.addEventListener("click", () => {
+          chips.querySelectorAll(".size-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          tamSel = nomeTam;
+          precoSel = Number(valor);
+        });
+        chips.append(chip);
+      });
+
+      const btn = el("button", "btn-add-bag", "+ Adicionar à sacola");
+      btn.type = "button";
+      btn.addEventListener("click", () => adicionarNaSacola({ nome: b.nome, img: "", foto: b.foto || "", tipo: "bebida" }, tamSel, precoSel));
+
+      card.append(topo, chips, btn);
+      grade.append(card);
+    });
+    bloco.append(grade);
+    const ref = document.querySelector(".menu-footer");
+    if (ref) ref.before(bloco); else $("grade")?.after(bloco);
+  }
+
+  function iniciarMisto() {
+    if (!sabores.length) return;
+    const NOMES = { P: "Pequena", M: "Média", G: "Grande" };
+    const MAX = { P: 2, M: 2, G: 3 };
+    let tam = "M";
+    let escolhidos = [];
+
+    // Convite no cardápio
+    const promo = el("div", "mix-promo");
+    const promoTxt = el("div");
+    promoTxt.append(el("strong", "", "Quer mais de um sabor?"), el("span", "", "Pequena e média: até 2 sabores. Grande: até 3."));
+    const abrirBtn = el("button", "btn btn-gold btn-sm", "Montar pizza");
+    abrirBtn.type = "button";
+    promo.append(promoTxt, abrirBtn);
+    const ancora = document.querySelector(".menu-tools");
+    if (ancora) ancora.after(promo); else $("grade")?.before(promo);
+
+    // Janela
+    const modal = el("div", "mix-modal");
+    modal.hidden = true;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Montar pizza com mais sabores");
+    const folha = el("div", "mix-sheet");
+
+    const topo = el("div", "mix-head");
+    const fechar = el("button", "icon-close", "✕");
+    fechar.type = "button";
+    fechar.setAttribute("aria-label", "Fechar");
+    topo.append(el("h3", "", "Monte sua pizza"), fechar);
+
+    const controles = el("div", "mix-controls");
+    const tamanhosEl = el("div", "mix-sizes");
+    const infoEl = el("p", "mix-info");
+    const escolhidosEl = el("div", "mix-picked");
+    const busca = el("input", "mix-search");
+    busca.type = "search";
+    busca.placeholder = "Buscar sabor ou ingrediente";
+    busca.setAttribute("aria-label", "Buscar sabor");
+    controles.append(tamanhosEl, infoEl, escolhidosEl, busca);
+
+    const lista = el("div", "mix-list");
+
+    const rodape = el("div", "mix-foot");
+    const totalEl = el("div", "mix-total");
+    const addBtn = el("button", "btn btn-gold", "Adicionar à sacola");
+    addBtn.type = "button";
+    rodape.append(totalEl, addBtn);
+
+    folha.append(topo, controles, lista, rodape);
+    modal.append(folha);
+    document.body.append(modal);
+
+    const precoDe = (s, t = tam) => Number(s.tamanhos && s.tamanhos[t]) || 0;
+    const totalAtual = () => escolhidos.reduce((m, s) => Math.max(m, precoDe(s)), 0);
+
+    function desenharTamanhos() {
+      tamanhosEl.replaceChildren();
+      Object.keys(NOMES).forEach(t => {
+        const b = el("button", "size-chip" + (t === tam ? " active" : ""));
+        b.type = "button";
+        b.append(el("span", "", NOMES[t]), el("small", "", `até ${MAX[t]} sabores`));
+        b.addEventListener("click", () => {
+          tam = t;
+          if (escolhidos.length > MAX[t]) {
+            escolhidos = escolhidos.slice(0, MAX[t]);
+            avisar(`A ${NOMES[t].toLowerCase()} aceita até ${MAX[t]} sabores.`);
+          }
+          desenhar();
+        });
+        tamanhosEl.append(b);
+      });
+    }
+
+    function desenharEscolhidos() {
+      infoEl.textContent = `Sabores escolhidos: ${escolhidos.length} de ${MAX[tam]}`;
+      escolhidosEl.replaceChildren();
+      escolhidos.forEach(s => {
+        const chip = el("button", "mix-chip", `${s.nome} ✕`);
+        chip.type = "button";
+        chip.setAttribute("aria-label", `Remover ${s.nome}`);
+        chip.addEventListener("click", () => {
+          escolhidos = escolhidos.filter(x => x !== s);
+          desenhar();
+        });
+        escolhidosEl.append(chip);
+      });
+    }
+
+    function desenharLista() {
+      const rolagem = lista.scrollTop;
+      const termo = busca.value.trim().toLocaleLowerCase("pt-BR");
+      lista.replaceChildren();
+      sabores
+        .filter(s => `${s.num ?? ""} ${s.nome} ${s.itens} ${s.cat}`.toLocaleLowerCase("pt-BR").includes(termo))
+        .forEach(s => {
+          const marcado = escolhidos.includes(s);
+          const linha = el("button", "mix-row" + (marcado ? " on" : ""));
+          linha.type = "button";
+          linha.setAttribute("aria-pressed", String(marcado));
+          const txt = el("span", "mix-row-txt");
+          txt.append(el("strong", "", `${s.num ? s.num + "º " : ""}${s.nome}`), el("small", "", s.itens));
+          linha.append(txt, el("em", "", formatarMoedaCurta(precoDe(s))), el("b", "", marcado ? "✓" : "+"));
+          linha.addEventListener("click", () => {
+            if (marcado) {
+              escolhidos = escolhidos.filter(x => x !== s);
+            } else if (escolhidos.length >= MAX[tam]) {
+              avisar(`Esta pizza aceita até ${MAX[tam]} sabores. Remova um para trocar.`);
+              return;
+            } else {
+              escolhidos.push(s);
+            }
+            desenhar();
+          });
+          lista.append(linha);
+        });
+      if (!lista.children.length) lista.append(el("p", "mix-empty", "Nenhum sabor encontrado."));
+      lista.scrollTop = rolagem;
+    }
+
+    function desenharRodape() {
+      const pronto = escolhidos.length >= 2;
+      addBtn.disabled = !pronto;
+      addBtn.textContent = pronto ? "Adicionar à sacola" : "Escolha pelo menos 2 sabores";
+      totalEl.replaceChildren();
+      if (escolhidos.length) {
+        totalEl.append(el("strong", "", formatarMoeda(totalAtual()) || "Valor a confirmar"), el("small", "", "vale o preço do sabor mais caro"));
+      } else {
+        totalEl.append(el("small", "", `Pizza ${NOMES[tam].toLowerCase()}`));
+      }
+    }
+
+    function desenhar() {
+      desenharTamanhos();
+      desenharEscolhidos();
+      desenharLista();
+      desenharRodape();
+    }
+
+    function abrir() {
+      modal.hidden = false;
+      desenhar();
+      fechar.focus();
+    }
+
+    function fecharModal() {
+      modal.hidden = true;
+    }
+
+    abrirBtn.addEventListener("click", abrir);
+    fechar.addEventListener("click", fecharModal);
+    modal.addEventListener("click", e => { if (e.target === modal) fecharModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) fecharModal(); });
+    busca.addEventListener("input", desenharLista);
+
+    addBtn.addEventListener("click", () => {
+      if (escolhidos.length < 2) return;
+      const nome = `${escolhidos.length} sabores: ${escolhidos.map(s => s.nome).join(" + ")}`;
+      adicionarNaSacola({ nome, img: escolhidos[0].img, tipo: "misto" }, tam, totalAtual());
+      escolhidos = [];
+      busca.value = "";
+      fecharModal();
+    });
+  }
+
   /* ========================================================================
      Eventos Globais e Inicialização
      ======================================================================== */
@@ -1051,6 +1289,8 @@
 
   montarFiltros();
   renderizarCardapio();
+  montarBebidas();
+  iniciarMisto();
   atualizarSacolaUI();
   iniciarRoleta();
   configurarLoja();
